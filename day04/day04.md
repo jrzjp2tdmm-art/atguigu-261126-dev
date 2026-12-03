@@ -896,6 +896,28 @@ for key , value in items:
 
 ```
 
+#### 8.3.1 为什么 `dict.keys()` 返回视图
+
+Python 2 中，`dict.keys()` 返回列表；Python 3 中，它返回 `dict_keys` 视图，而不是一份独立的键列表。视图可直接用于遍历或成员判断，避免为所有键额外创建列表副本，因此能减少额外内存占用。
+
+视图还有动态特性：原字典新增或删除条目后，视图会反映这些变化。如果需要固定快照，可以使用 `list(d.keys())`：
+
+```python
+d = {"a": 1, "b": 2}
+keys_view = d.keys()
+print(type(keys_view))  # <class 'dict_keys'>
+print(keys_view)        # dict_keys(['a', 'b'])
+
+d["c"] = 3
+print(keys_view)        # dict_keys(['a', 'b', 'c'])
+
+keys_snapshot = list(d.keys())
+d["d"] = 4
+print(keys_snapshot)    # ['a', 'b', 'c']，不会包含后来添加的键
+```
+
+不要在遍历视图时增删字典条目；这可能引发 `RuntimeError`，也可能导致遍历不完整。
+
 #### 8.4 字典的常用函数
 
 ```python

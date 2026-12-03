@@ -455,6 +455,25 @@ print("a" + 1) # TypeError: can only concatenate str (not "int") to str
 
 ```
 
+##### 3.1.1 常见运算结果的数值类型
+
+以下规则适用于 Python 内置的 `int` 和 `float`，并假设运算能够正常完成：
+
+1. 普通除法 `/` 的结果是 `float`。即使两个整数可以整除，结果仍是浮点数，例如 `4 / 2` 得到 `2.0`。
+2. 对 `+`、`-`、`*`、`//` 和 `%`，只要有一个操作数是 `float`，结果就是 `float`。例如 `2 + 3.0` 得到 `5.0`，`10.0 // 3` 得到 `3.0`。
+3. 两个 `int` 进行 `+`、`-`、`*`、`//` 和 `%` 运算时，结果是 `int`；普通除法 `/` 例外。
+4. 幂运算 `**` 需要单独判断：两个整数的指数非负时，结果是 `int`；指数为负时，非零整数底数的结果是 `float`，例如 `2 ** -1` 得到 `0.5`。`0 ** -1` 会引发 `ZeroDivisionError`。幂运算中有 `float` 参与时，结果通常是 `float`；但负底数使用非整数指数时，结果可能是 `complex`，例如 `(-9) ** 0.5`。
+
+```python
+print(type(4 / 2))          # float
+print(type(2 + 3.0))        # float
+print(type(10.0 // 3))      # float
+print(type(7 // 2))         # int
+print(type(2 ** 3))         # int
+print(type(2 ** -1))        # float
+print(type((-9) ** 0.5))    # complex
+```
+
 #### 3.2 强制类型转换
 
 #### 3.3 int函数
