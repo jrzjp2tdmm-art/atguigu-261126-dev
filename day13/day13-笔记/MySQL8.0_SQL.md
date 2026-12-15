@@ -449,6 +449,19 @@ select * from t_decimal;
 
 MySQL的字符串类型有CHAR、VARCHAR、BINARY、VARBINARY、BLOB、TEXT、ENUM、SET等。MySQL的字符串类型可以用来存储文本字符串数据，还可以存储二进制字符串。
 
+下面的表格汇总了常见字符串类型及 `ENUM`、`SET` 的用途：
+
+| 类型 | 存什么 | 长度或取值规则 | 建表示例 |
+| --- | --- | --- | --- |
+| `CHAR(n)` | 定长文本 | `n` 按**字符**计算；写入不足时右侧补空格，读取时通常去掉尾部空格。 | `country_code CHAR(2)`，存 `CN`。 |
+| `VARCHAR(n)` | 变长文本 | `n` 按**字符**计算，保留实际内容和尾部空格。 | `first_name VARCHAR(50)`，存员工名字。 |
+| `BINARY(n)` | 定长原始字节 | `n` 按**字节**计算；写入不足时右侧补 `0x00`。 | `file_hash BINARY(32)`，存 SHA-256 的原始 32 字节。 |
+| `VARBINARY(n)` | 变长原始字节 | 最多 `n` **字节**，保留实际长度。 | `device_id VARBINARY(32)`，存长度可变的二进制设备标识。 |
+| `BLOB` | 较长的原始字节 | 普通 `BLOB` 最多 **65,535 字节**；还有更大的 `MEDIUMBLOB`、`LONGBLOB`。 | `thumbnail BLOB`，存小缩略图的原始字节。 |
+| `TEXT` | 较长的文本 | 普通 `TEXT` 最多 **65,535 字节**；较长正文可用 `MEDIUMTEXT`。 | `content MEDIUMTEXT`，存富文本 HTML。 |
+| `ENUM` | 固定候选项中的**单选值** | 候选项定义在列中，每行选一项。 | `status ENUM('draft', 'published')`，存文章状态。 |
+| `SET` | 固定候选项中的**多选值** | 最多定义 64 个成员，一行可选零个或多个。 | `channels SET('email', 'sms', 'push')`，可存 `'email,push'`。 |
+
 文本字符串类型：
 
 <img src="img/1722821229948.png" alt="1722821229948" style="zoom:80%;" />
