@@ -323,7 +323,17 @@ SQL脚本中如何加注释
 
 <img src="img/1722820974997.png" alt="1722820974997" style="zoom:80%;" />
 
+整数类型按存储空间和取值范围可参考下表。`UNSIGNED` 将取值范围调整为非负数，适合编号、状态码等不会出现负数的字段。
 
+| 整数类型 | 占用空间 | 默认范围（有符号） | `UNSIGNED` 范围 | 使用示例 |
+| --- | ---: | ---: | ---: | --- |
+| `TINYINT` | 1 字节 | −128 ～ 127 | 0 ～ 255 | `status TINYINT UNSIGNED` 存储 `1/2/3/4` 等状态码；`age TINYINT UNSIGNED` 存储年龄。 |
+| `SMALLINT` | 2 字节 | −32,768 ～ 32,767 | 0 ～ 65,535 | `room_no SMALLINT UNSIGNED` 存储房间编号；若范围限制为 `0～999`，可增加 `CHECK (room_no <= 999)`。 |
+| `MEDIUMINT` | 3 字节 | −8,388,608 ～ 8,388,607 | 0 ～ 16,777,215 | `population MEDIUMINT UNSIGNED` 可存储确定不会超过约 1,600 万的地区人口。 |
+| `INT` | 4 字节 | −2,147,483,648 ～ 2,147,483,647 | 0 ～ 4,294,967,295 | `employee_id INT UNSIGNED` 存储普通员工编号。 |
+| `BIGINT` | 8 字节 | −2⁶³ ～ 2⁶³−1 | 0 ～ 2⁶⁴−1 | `message_id BIGINT UNSIGNED` 存储长期增长的聊天消息编号。 |
+
+> `CHECK` 约束从 MySQL 8.0.16 起才会被执行；`UNSIGNED` 表示非负范围，但不会自动限制为业务所需的更小范围。
 
 说明：
 
