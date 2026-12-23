@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>注册页面</title>
+	</head>
+	<body>
+		<form action="./success.html">
+			<table>
+				<tr>
+					<td>用户名：</td>
+					<td><input type="text" name="username" /></td>
+				</tr>
+			</table>
+				密码：<input type="password" name="pwd" required /><br />
+				性别：<input type="radio" name="gender" value="male" id="male" /><label for="male">男</label>
+				<input type="radio" name="gender" value="female" id="female" /><label for="female">女</label><br />
+				爱好：
+				<input type="checkbox" name="hobby" value="sing" />唱
+				<input type="checkbox" name="hobby" value="dance" />跳
+				<input type="checkbox" name="hobby" / value="rap">RAP<br />
+				手机号：<input type="text" name="tel" required pattern="^1[3-9]\d{9}$"/>
+				城市：
+				<select name="city">
+					<option>请选择城市</option>
+					<option value="sz">深圳</option>
+					<option value="hz">惠州</option>
+					<option value="st">汕头</option>
+					<option value='zh'>珠海</option>
+					<option value='gz'>广州</option>
+				</select><br />
+				邮箱：<input type="text" pattern="" name="email" /><br />
+				网址：<input type="url" name="url" /><br />
+				搜索框<input type="search" placeholder="请输入搜索内容" /><br />
+				滑块：<input type="range" step="1" max="10" min="1" /><br />
+				数值：<input type="number" step="5" max="100" min="0" /><br />
+				个人介绍：<textarea cols="20" rows="10"></textarea><br />
+				上传头像：<input  type="file"/>
+
+				<input type="submit" value="注册" />
+				<input type="reset" value="重新填写" />
+				<button>普通按钮</button>
+				<input type="image" src="../img/抓鱼.jpg" width="20px" height="15px"/>
+			
+		</form>
+	</body>
+</html>

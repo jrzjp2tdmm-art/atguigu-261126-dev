@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>盒子模型</title>
+    <style type="text/css">
+        /*
+        盒子模型多属性值使用:
+         - margin: 50px; 上下左右
+         - margin: 10px 50px; 上下 10 , 左右50
+         - margin: 10px 20px 30px; 上10 ,左右20, 下30
+         - margin: 10px 20px 30px 40px; 顺时针 上 右 下 左
+         - margin: 0 auto; 上下0, 左右距离自动调整(居中)
+        */
+        div{
+            border: 2px solid red;
+            width: 200px;
+            height: 200px;
+            
+            /*margin: 50px;*/
+            /* margin: 10px 50px;*/
+            /*margin: 10px 20px 30px;*/
+    
+            margin: 10px 20px 30px 40px;
+        }
+    </style>
+</head>
+<body>
+<div>我是一个div</div>
+</body>
+</html>
