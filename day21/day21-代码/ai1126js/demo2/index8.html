@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>Date对象</title>
+		<script type="text/javascript">
+			var date = new Date()
+			document.write(date.getFullYear() + "年");
+			// 借鉴了Java中的 月份表示 从0开始 0~11 表示1~12月
+			document.write(date.getMonth() + 1 +  "月");
+			document.write(date.getDate() + "号");
+			// 0 开始 表示周日 
+			document.write(date.getDay() + "天");
+			document.write(date.getHours() + "时");
+			document.write(date.getMinutes() + "分");
+			document.write(date.getSeconds() + "秒");
+		</script>
+	</head>
+	<body>
+	</body>
+</html>

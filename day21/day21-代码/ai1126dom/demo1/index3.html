@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script type="text/javascript">
+			function checkAll() {
+				var allOptionNode = document.getElementsByName("all")[0];
+
+				var itemNodes = document.getElementsByName("item");
+
+				for (var i = 0; i < itemNodes.length; i++) {
+					itemNodes[i].checked = allOptionNode.checked;
+				}
+			}
+			
+			function getSum(){
+				var itemNodes = document.getElementsByName("item");
+				var sum = 0;
+				for(var i = 0;i < itemNodes.length;i++){
+					if(itemNodes[i].checked){
+						sum += parseInt(itemNodes[i].value);
+					}
+					
+				}
+				
+				var spanNode = document.getElementById("sumid");
+				
+				spanNode.innerHTML = ("&yen;" + sum).fontcolor('red');
+			}
+			
+		</script>
+	</head>
+	<body>
+		<div>商品列表</div>
+		<input type="checkbox" name="item" value="3000" />笔记本
+		电脑3000元<br /><br />
+		<input type="checkbox" name="item" value="3000" />笔记本电脑3000元<br /><br />
+		<input type="checkbox" name="item" value="3000" />笔记本
+		电脑3000元<br /><br />
+		<input type="checkbox" name="item" value="3000" />笔记本电脑3000元<br /><br />
+		<input type="checkbox" name="item" value="3000" />笔记本电脑3000元<br /><br />
+		<input type="checkbox" name="item" value="3000" />笔记本电脑3000元<br /><br />
+		<input type="checkbox" name="all" onclick="checkAll()" />全/不选<br /><br />
+		<input type="button" value="总金额：" onclick="getSum()" />
+		<span id="sumid"></span>
+	</body>
+</html>

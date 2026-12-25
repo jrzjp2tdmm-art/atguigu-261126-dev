@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>函数练习</title>
+		<script type="text/javascript">
+			function showDay() {
+				var inputNode = document.getElementById("month");
+				var inputValue = inputNode.value;
+
+				switch (inputValue) {
+					case "1":
+						document.write("31天<br />");
+						break;
+					case "2":
+						document.write("28天<br />");
+						break;
+					case "11":
+						document.write("30天<br />");
+						break;
+					default:
+						document.write("其他情况<br />");
+				}
+
+
+			}
+		</script>
+	</head>
+	<body>
+		月份:<input id="month" type="text" />
+		<input type="button" value="查询" onclick="showDay()" />
+	</body>
+</html>

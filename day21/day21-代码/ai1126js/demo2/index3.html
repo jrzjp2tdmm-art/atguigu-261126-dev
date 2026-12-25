@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title>switch结构</title>
+		
+		<script type="text/javascript">
+			var option = "e";
+			// case穿透 当满足前边的条件 会顺势继续往后执行 直到遇到break 或者switch结构结束
+			// break用于switch结构表示结束switch结构 
+			switch(option){
+				default:
+					document.write("其他取值<br />");
+					break;
+				case "a":
+					document.write("取值为a<br />");
+					break;
+				case "b":
+					document.write("取值为b<br />");
+					break;
+				case "c":
+					document.write("取值为c<br />");
+					break;
+				case "d":
+					document.write("取值为d<br />");
+					break;
+				
+					
+			}
+			
+			
+		</script>
+	</head>
+	<body>
+	</body>
+</html>

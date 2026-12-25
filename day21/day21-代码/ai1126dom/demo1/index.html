@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title></title>
+		<script type="text/javascript">
+			function setImg(){
+				imgNodeArr = document.images;
+				for(var i = 0;i < imgNodeArr.length;i++){
+					imgNodeArr[i].src = "../img/抓鱼.jpg";
+					imgNodeArr[i].width = 200;
+					imgNodeArr[i].height = 200;
+				}
+			}
+			
+			function setA(){
+				allLinkesArr = document.links;
+				
+				for(var i = 0;i < allLinkesArr.length;i++){
+					allLinkesArr[i].href = "http://www.baidu.com";
+				}
+				
+			}
+			
+		</script>
+	</head>
+	<body>
+		<img src="" alt="这是图片" />
+		<img src="" alt="这是图片" />
+		<img src="" alt="这是图片" />
+
+		<input type="button" value="设置图片" onclick="setImg()" />
+
+		<a href="#">百度1</a>
+		<a href="#">百度2</a>
+		<a href="#">百度3</a>
+
+		<input type="button" value="设置a标签" onclick="setA()" />
+	</body>
+	
+	<script type="text/javascript">
+		var allNodes = document.all;
+		for(var i = 0;i < allNodes.length;i++){
+			document.write(allNodes[i].nodeName + "----" +allNodes[i].nodeType); 
+		}
+	</script>
+	
+	
+	
+</html>

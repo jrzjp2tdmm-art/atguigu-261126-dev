@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script type="text/javascript">
+			function add(){
+				var inputNode = document.createElement("input");
+				inputNode.setAttribute("type" , "button");
+				inputNode.setAttribute("value" , "新增的按钮");
+				
+				var bodyNode = document.getElementsByTagName("body")[0];
+				
+				bodyNode.appendChild(inputNode);
+				
+			}
+		</script>
+	</head>
+	<body>
+		<input type="button" onclick="add()" value="添加" />
+	</body>
+</html>
