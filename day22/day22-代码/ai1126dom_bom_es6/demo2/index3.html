@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		
+	</head>
+	<body>
+		<form action="success.html" method="get" onsubmit="return checkAll()">
+			<!--如果表单提交时候触发的方法返回是false,那么该表单
+		不允许提交，如果返回的是true允许提交 -->
+			<table width="50%" align="center" cellspacing="0px" cellpadding="3px">
+				<tr>
+					<td width="25%">姓名:</td>
+					<td>
+						<input type="text" name="userName" id="userName" onfocus="inputName()" onblur="checkName()" />
+						<span id="userId"></span>
+					</td>
+				</tr>
+				<tr>
+					<td>密码:</td>
+					<td>
+						<input type="password" name="pwd" id="pwd" onfocus="inputPass()" onblur="checkPass()" />
+						<span id="passId"></span>
+					</td>
+				</tr>
+				<tr>
+					<td>确认密码:</td>
+					<td>
+						<input type="password" name="ensurepwd" id="ensurepwd" onfocus="inputRePass()" onblur="ensurepass()" /> 
+						<span id="ensure"></span>
+					</td>
+				</tr>
+				<tr>
+					<td>邮箱</td>
+					<td>
+						<input type="text" name="email" id="email" onblur="checkEmail()" />
+						<span id="emailspan"></span>
+						<br />
+					</td>
+				</tr>
+				<tr>
+					<td>性别</td>
+					<td>
+						<input type="radio" checked="ture" name="gender" id="male" value="male" />
+						男
+						<input type="radio" name="gender" value="female" />
+						女
+					</td>
+				</tr>
+				<tr>
+					<td>爱好:</td>
+					<td>
+						<input type="checkbox" name="like" />
+						eat
+						<input type="checkbox" name="like" />
+						sleep
+						<input type="checkbox" name="like" />
+						play <br />
+						<span id="hobbySpan"></span>
+					</td>
+				</tr>
+				<tr>
+					<td>城市</td>
+					<td>
+						<select name="city" id="city">
+							<option value=""> 请选择</option>
+							<option value="bj"> 北京 </option>
+							<option value="gz"> 广州 </option>
+							<option value="sh"> 上海 </option>
+						</select>
+						<br />
+					</td>
+				</tr>
+				<tr>
+					<td>自我介绍</td>
+					<td> <textarea cols="15" rows="5" name="myInfo" id="myInfo"></textarea></td>
+				</tr>
+				<tr align="center">
+					<td colspan="2">
+						<!--提交按钮-->
+						<input type="submit" />
+					</td>
+				</tr>
+			</table>
+		</form>
+	</body>
+	
+	<script type="text/javascript">
+		function inputName() {
+			var spanNode = document.getElementById("userId");
+			spanNode.innerHTML = "用户名只能包含字母和数字长度6位".fontcolor("hotpink");
+		}
+	
+		function checkName() {
+			var inputNode = document.getElementById("userName");
+			var inputValue = inputNode.value;
+			var reg = /^[a-z][a-z0-9]{5}$/i;
+			var spanNode = document.getElementById("userId");
+			if (reg.test(inputValue)) {
+				spanNode.innerHTML = "✅️";
+				return true;
+			} else {
+				spanNode.innerHTML = "❌️";
+				return false;
+			}
+		}
+		
+		function inputPass(){
+			var spanNode = document.getElementById("passId");
+			spanNode.innerHTML = "密码只能为6位数字".fontcolor("hotpink");
+		}
+		
+		var firstPwd = "";
+		
+		function checkPass(){
+			var pwdNode = document.getElementById("pwd");
+			
+			firstPwd = pwdNode.value;
+			
+			var reg = /^\d{6}$/;
+			
+			var spanNode = document.getElementById("passId");
+			
+			if(reg.test(firstPwd)){
+				spanNode.innerHTML = "✅️";
+				return true;
+			}else{
+				spanNode.innerHTML = "❌️️";
+				return false;
+			}
+			
+		}
+		var ensureSpan = document.getElementById("ensure");
+		function inputRePass(){
+			
+			ensureSpan.innerHTML = "两次密码必须一致".fontcolor("hotpink");
+		}
+		
+		function ensurepass(){
+			var ensureNode = document.getElementById("ensurepwd");
+			var ensurePwd = ensureNode.value;
+			
+			if(ensurePwd != "" && ensurePwd == firstPwd){
+				ensureSpan.innerHTML = "✅️";
+				return true;
+			}else{
+				ensureSpan.innerHTML = "❌️";
+				return false;
+			}
+			
+		}
+		
+		function checkAll(){
+			var userName = checkName();
+			var inputPwd = checkPass();
+			var rePwd = ensurepass();
+			
+			if (userName && inputPwd && rePwd){
+				return true;
+			}else{
+				return false;
+			}
+			
+		}
+		
+	</script>
+</html>

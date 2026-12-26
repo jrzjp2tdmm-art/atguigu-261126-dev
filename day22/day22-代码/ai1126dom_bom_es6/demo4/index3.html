@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+	</head>
+	<body>
+		<center>
+			<span id="food"></span>
+			<hr />
+
+			<input type="button" style="font-size: 50px;" value="暂停" onclick="stop()" />
+
+			<input type="button" style="font-size: 50px;" value="继续" onclick="start()" />
+
+		</center>
+	</body>
+	
+	<script type="text/javascript">
+		function getFood(){
+			var foods = ["炒面" , "蒸熊掌" , "蛋炒饭" , "烤腰子" , "九转大肠" , "凉皮" , "饺子" , "云吞"];
+			var index = Math.floor(Math.random() * 8); 
+			var food = foods[index];
+			var spanNode = document.getElementById("food");
+			spanNode.innerHTML = food;
+			spanNode.style.fontSize = "100px";
+			spanNode.style.color = "green";
+			spanNode.style.backgroundColor = "blue";
+		}
+		
+		
+		var id = window.setInterval("getFood()",10);
+		
+		function stop(){
+			window.clearInterval(id);
+		}
+		
+		function start(){
+			window.location.reload();
+		}
+		
+	</script>
+</html>

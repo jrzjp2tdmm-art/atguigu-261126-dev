@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		
+	</head>
+	<body><!-- 注释内容 -->         <p></p><input type="text" id="userName" /> <span></span>
+	</body>
+	<script type="text/javascript">
+		var bodyNode = document.getElementsByTagName("body")[0];
+		document.write(bodyNode + "<br />");
+		var htmlNode = bodyNode.parentNode;
+		
+		document.write("body父节点的名称：" + htmlNode.nodeName + "<br/>");
+		document.write("body父节点的类型：" + htmlNode.nodeType + "<br/>");
+		
+		
+		document.write("--------------------------------<br/>");
+		
+		var childs = bodyNode.childNodes;
+		for(var i = 0;i < childs.length;i++){
+			//if(childs[i].nodeType == 1){
+			document.write("子节点名称" + childs[i].nodeName);
+			document.write("子节点名称" + childs[i].nodeType);
+			//}
+		}
+		
+		document.write("--------------------------------<br/>");
+		
+		document.write(bodyNode.firstChild.nodeName); 
+		document.write(bodyNode.lastChild.nodeName); 
+		
+		document.write("--------------------------------<br/>");
+		
+		inputNode = document.getElementById("userName");
+		document.write(inputNode.nextSibling.nodeName);
+		document.write(inputNode.previousSibling.nodeName); 
+		
+		
+	</script>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+	</head>
+	<body>
+		<input type="button" value="开启新窗口" onclick="testOpen()" />
+		<input type="button" value="改变大小" onclick="testResizeTo()" />
+		<input type="button" value="移动位置，基于左上角" onclick="testMoveTo()" />
+		<input type="button" value="移动位置，基于原位置" onclick="testMoveBy()" />
+		<input type="button" value="清除定时器" onclick="testClearInterval()" />
+	</body>
+	
+	<script type="text/javascript">
+		function testOpen(){
+			window.open("test.html","_blank","location=no,toolbar=no");
+		}
+		
+		//var id = window.setInterval("testOpen()",3000); // 定时任务 指定时间单位执行对应的函数 
+		
+		function testClearInterval(){
+			window.clearInterval(id); // 清除定时器 使用上方的id 
+		}
+		
+		function testResizeTo(){
+			window.resizeTo("100","100");
+		}
+		
+	</script>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+	</head>
+	<body>
+		<input type="button" value="新浪网" onclick="writeSina()" />
+		<input type="button" value="刷新" onclick="refresh()" />
+	</body>
+	
+	<script type="text/javascript">
+		/* 
+			在当前行 ctrl + c 直接ctrl + v 复制当前行代码 
+			ctrl + ins 直接复制当前行
+		 */
+		document.write(window.location.href + "<br />");
+		document.write(location.host + "<br />");
+		document.write(location.hostname + "<br />");
+		document.write(location.port + "<br />");
+		document.write(location.protocol + "<br />");
+		
+		
+		function writeSina(){
+			window.location.href = "http://www.sina.com.cn";
+		}
+		
+		function refresh(){
+			window.location.reload();
+		}
+	</script>
+</html>

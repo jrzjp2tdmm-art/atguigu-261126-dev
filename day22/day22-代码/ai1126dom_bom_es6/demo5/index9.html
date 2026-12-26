@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script type="text/javascript">
+			function f1(){}
+			
+			let f2 = function (){alert("f2函数执行了")}
+			// f2();
+			
+			let f3 = ()=>{alert("f3函数执行了");}
+			// f3();
+			
+			let f4 = (x)=>{alert(x);}
+			// f4(123);
+			
+			// 如果参数只有一个  那么小括号可以省略  
+			let f5 = x=>{alert(x);}
+			// f5(555);
+			
+			// 如果函数体只有一条语句 大括号也可以省略 
+			// 并且默认将这一条语句的运行结果作为返回值
+			let f6 = x=> alert(x);
+			// f6(666);
+			
+			
+			let f7 = x => x + 1;
+			let result = f7(10);
+			console.log(result);
+		</script>
+	</head>
+	<body>
+	</body>
+</html>

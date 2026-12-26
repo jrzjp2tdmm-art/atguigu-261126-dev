@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		
+		<script type="text/javascript">
+			function showCity(){
+				cities = [[], ["郑州" , "开封" , "许昌" , "洛阳" , "南阳"],["青岛" , "日照" , "济南" , "菏泽" , "曹县"],
+				["深圳" , "广州" , "惠州" , "汕头" , "东莞" ,"珠海"] ];
+				
+				var provinceNode = document.getElementById("province");
+				
+				var index = provinceNode.selectedIndex; // 获取省份下拉列表对应的下标 选择第一项 为0 第二项为1 
+				
+				var data = cities[index]; // 待填充到城市下拉列表的一维数组
+				
+				var cityNode = document.getElementById("city"); // 获取城市下拉列表
+				
+				var childs = cityNode.childNodes;// 获取城市下拉列表中的所有子节点 也是一个数组  
+				
+				// 清空城市下拉列表子项
+				for(var i = 0; i < childs.length;){
+					cityNode.removeChild(childs[i]);
+				}
+				for(var i = 0;i < data.length;i++){
+					var optionNode = document.createElement("option");
+					optionNode.innerText = data[i];
+					cityNode.appendChild(optionNode);
+				}
+			}
+		</script>
+	</head>
+	<body>
+		省份<select id="province" onchange="showCity()">
+			<option>省份</option>
+			<option>河南</option>
+			<option>山东</option>
+			<option>广东</option>
+		</select> 城市
+		<select id="city">
+			<option>城市</option>
+		</select>
+	</body>
+</html>

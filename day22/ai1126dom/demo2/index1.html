@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		
+	</head>
+	<body>
+		<table>
+			<tbody>
+				<tr>
+					<td><input type="file" /></td>
+					<td><a href="#" onclick="del(this)">删除附件</a></td>
+				</tr>
+
+				<tr id="lastrow">
+					<td colspan="2"><input onclick="addFile()" type="button" value="添加附件" /></td>
+				</tr>
+			</tbody>
+		</table>
+	</body>
+	
+	<script type="text/javascript">
+		
+		var tbodyNode = document.getElementsByTagName("tbody")[0];
+		function addFile(){
+			var trNode = document.createElement("tr");
+			trNode.innerHTML = '<td><input type="file" /></td><td><a href="#" onclick="del(this)">删除附件</a></td>';
+			// tbodyNode.appendChild(trNode); // 默认追加在末尾 
+			var lastRow = document.getElementById("lastrow");
+			tbodyNode.insertBefore(trNode,lastRow);
+		}
+		
+		function del(element){
+			var delElement = element.parentNode.parentNode;
+			// var tbodyNode = document.getElementsByTagName("tbody")[0];
+			tbodyNode.removeChild(delElement);
+		}
+	</script>
+</html>

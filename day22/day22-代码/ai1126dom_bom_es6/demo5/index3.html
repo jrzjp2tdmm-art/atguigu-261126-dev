@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		
+		<script type="text/javascript">
+			{
+				let a = 1;
+				console.log(a);
+			}
+			// console.log(a); // Uncaught ReferenceError: a is not defined
+			
+			
+			{
+				var b = 10;
+				console.log(b);
+			}
+			console.log(b);
+			
+			
+			var c = 100;
+			var c = 200;
+			console.log(c);
+			
+			let d = 100;
+			// let d = 200; // 不能重复声明 JS文件也有编译的过程 但是这个过程对于我们来讲是无感的  
+			console.log(d);
+			
+			
+			
+			
+			
+			
+			
+		</script>
+	</head>
+	<body>
+	</body>
+</html>

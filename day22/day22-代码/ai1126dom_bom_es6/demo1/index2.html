@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<script type="text/javascript">
+			function setUserName(){
+				inputNode = document.getElementById("username");
+				inputNode.value = "赵四";
+			}
+			
+			function setImgs(){
+				imgNodes = document.getElementsByClassName("imgs");
+				for(var i = 0;i < imgNodes.length;i++){
+					imgNodes[i].src = "../img/抓鱼.jpg";
+					imgNodes[i].width = 200;
+					imgNodes[i].height = 200;
+				}
+				
+			}
+			
+			function setDivs(){
+				divNodes = document.getElementsByTagName("div");
+				for(var i = 0;i < divNodes.length ;i++){
+					divNodes[i].innerText = "通过按钮添加的文本";  // 只能添加文本
+					
+					//divNodes[i].innerHTML = "<font color = 'red'>通过按钮添加的文本</font>";
+				}
+			}
+			
+			function setSpans(){
+				spanNodes = document.getElementsByName("span");
+				for(var i = 0;i < spanNodes.length;i++){
+					// spanNodes[i].innerText = "通过按钮添加的文本";
+					spanNodes[i].innerHTML = "<strong>文本内容</strong>"
+				}
+			}
+			
+		</script>
+		
+		
+	</head>
+	<body>
+		用户名：<input type="text" id="username" value="xxxx"/>
+		<input type="button" value="设置用户名" onclick="setUserName()" />
+		<hr>
+
+		<img src="" alt="这是图片1" />
+		<img src="" alt="这是图片2" class="imgs" />
+		<img src="" alt="这是图片3" class="imgs" />
+		<input type="button" value="设置图片" onclick="setImgs()" />
+		<hr>
+
+		<div>div1</div>
+		<div>div2</div>
+		<div>div3</div>
+		<input type="button" value="设置div" onclick="setDivs()" />
+		<hr>
+
+		<span name="span">span1</span>
+		<span name="span">span2</span>
+		<span name="span">span3</span>
+		<input type="button" value="设置span" onclick="setSpans()" />
+		<hr>
+	</body>
+</html>
