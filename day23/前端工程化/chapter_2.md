@@ -131,7 +131,7 @@ js分为三大部分：DOM（动态增删改查节点）  BOM（动态操作浏�
         //5. 不存在变量提升
         console.log(a);  //ReferenceError: a is not defined
         let a = "apple";
- 		var b;
+ 
         console.log(b);  //undefined
         var b = "banana";
     </script>
@@ -160,6 +160,8 @@ js分为三大部分：DOM（动态增删改查节点）  BOM（动态操作浏�
 > 模板字符串（template string）是增强版的字符串，用飘号，也叫反引号（`）标识  。
 
 1、字符串中可以出现换行符；
+
+
 
 2、可以使用 ${xxx} 形式输出变量和拼接变量；
 
